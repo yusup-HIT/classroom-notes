@@ -2,6 +2,8 @@
 
 一个专为手机课堂记录设计的轻量网页应用。可以记录课堂笔记、老师金句、重点文件和作业，并直接添加录音、照片或其他附件。
 
+在线使用：[https://yusup-hit.github.io/classroom-notes/](https://yusup-hit.github.io/classroom-notes/)
+
 ## 功能
 
 - 课堂笔记、老师金句、重点文件、作业四类记录
@@ -23,4 +25,4 @@
 
 ## 发布
 
-仓库中的 `.github/workflows/pages.yml` 会在推送到 `main` 分支后自动发布到 GitHub Pages。
+仓库已配置 GitHub Pages，从 `main` 分支根目录自动发布。之后更新 `main` 分支时，站点会自动重新构建。
