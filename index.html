@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f0e7" />
+    <meta
+      name="description"
+      content="课堂便签：随手记录课堂笔记、老师金句、重点文件和作业，支持录音、照片与附件。"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="课堂便签" />
+    <title>课堂便签 · 课间拾光</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="课堂便签首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" role="img">
+              <path d="M8 7.5h11.5A4.5 4.5 0 0 1 24 12v12.5H12.5A4.5 4.5 0 0 1 8 20V7.5Z" />
+              <path d="M12.5 12h7M12.5 16h7M12.5 20h4" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>课间拾光</strong>
+            <small>课堂便签</small>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <button class="icon-button" id="installButton" type="button" title="安装到手机" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14" />
+            </svg>
+            <span class="sr-only">安装到手机</span>
+          </button>
+          <button class="icon-button" id="dataButton" type="button" aria-expanded="false" aria-controls="dataMenu">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 5h14v14H5zM8 9h8M8 13h8M8 17h5" />
+            </svg>
+            <span class="sr-only">数据与备份</span>
+          </button>
+          <div class="menu" id="dataMenu" hidden>
+            <button type="button" data-action="export">
+              <span class="menu-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14" /></svg>
+              </span>
+              <span><strong>导出完整备份</strong><small>包含文字、录音和文件</small></span>
+            </button>
+            <button type="button" data-action="import">
+              <span class="menu-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 20h14" /></svg>
+              </span>
+              <span><strong>导入备份</strong><small>从课堂便签备份恢复</small></span>
+            </button>
+            <p>数据默认只保存在这台设备。</p>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span id="todayLabel">今天</span><i></i>把灵感留久一点</p>
+            <h1>课堂里的每一束光，<br /><em>都值得被留下。</em></h1>
+            <p class="hero-description">一句话、一段录音、一张板书或一份作业，随手记下，不再错过。</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="paper-card paper-back"></div>
+            <div class="paper-card paper-main">
+              <span class="paper-tape"></span>
+              <span class="paper-kicker">TODAY</span>
+              <span class="paper-line long"></span>
+              <span class="paper-line"></span>
+              <span class="paper-line short"></span>
+              <span class="paper-doodle">✦</span>
+            </div>
+            <span class="art-note">记下此刻</span>
+          </div>
+        </section>
+
+        <section class="quick-create" aria-labelledby="quickCreateTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">新记录</p>
+              <h2 id="quickCreateTitle">今天想记些什么？</h2>
+            </div>
+            <button class="text-button" id="newNoteButton" type="button">
+              新建便签
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" /></svg>
+            </button>
+          </div>
+          <div class="type-grid">
+            <button class="type-card type-class" type="button" data-create-type="class">
+              <span class="type-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 1 5 16V4.5Z" /><path d="M8.5 8h7M8.5 12h7M8.5 16h4" /></svg>
+              </span>
+              <span><strong>课堂笔记</strong><small>板书、重点与灵感</small></span>
+              <svg class="card-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5m0 0H7m8 0v8" /></svg>
+            </button>
+            <button class="type-card type-quote" type="button" data-create-type="quote">
+              <span class="type-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h6v6H7v2c0 2-1 3-2 4M15 6h4v6h-2v2c0 2 1 3 2 4" /></svg>
+              </span>
+              <span><strong>老师说</strong><small>记住关键的一句话</small></span>
+              <svg class="card-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5m0 0H7m8 0v8" /></svg>
+            </button>
+            <button class="type-card type-file" type="button" data-create-type="file">
+              <span class="type-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5" /><path d="M9 13h6M9 17h5" /></svg>
+              </span>
+              <span><strong>重点文件</strong><small>课件、讲义与资料</small></span>
+              <svg class="card-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5m0 0H7m8 0v8" /></svg>
+            </button>
+            <button class="type-card type-homework" type="button" data-create-type="homework">
+              <span class="type-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6zM9 7h6M9 11h6M9 15h3" /><path d="m15 17 1.5 1.5L19 16" /></svg>
+              </span>
+              <span><strong>作业清单</strong><small>截止日期不漏交</small></span>
+              <svg class="card-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5m0 0H7m8 0v8" /></svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="notes-section" aria-labelledby="notesTitle">
+          <div class="section-heading notes-heading">
+            <div>
+              <p class="eyebrow">我的课堂</p>
+              <h2 id="notesTitle">最近记录</h2>
+            </div>
+            <div class="view-counts" aria-label="记录统计">
+              <span><strong id="noteCount">0</strong> 条便签</span>
+              <span><strong id="attachmentCount">0</strong> 份附件</span>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
+              <input id="searchInput" type="search" placeholder="搜索标题、课程或内容" autocomplete="off" />
+              <kbd>/</kbd>
+            </label>
+            <div class="filter-tabs" role="tablist" aria-label="筛选便签">
+              <button class="active" type="button" role="tab" aria-selected="true" data-filter="all">全部</button>
+              <button type="button" role="tab" aria-selected="false" data-filter="class">课堂</button>
+              <button type="button" role="tab" aria-selected="false" data-filter="quote">金句</button>
+              <button type="button" role="tab" aria-selected="false" data-filter="file">文件</button>
+              <button type="button" role="tab" aria-selected="false" data-filter="homework">作业</button>
+            </div>
+          </div>
+
+          <div class="notes-grid" id="notesGrid" aria-live="polite"></div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <span class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 80 80"><path d="M20 18h31a9 9 0 0 1 9 9v35H29a9 9 0 0 1-9-9V18Z" /><path d="M29 31h22M29 41h22M29 51h13" /><path d="m57 10 2.5 5.5L65 18l-5.5 2.5L57 26l-2.5-5.5L49 18l5.5-2.5L57 10Z" /></svg>
+            </span>
+            <h3 id="emptyTitle">还没有课堂记录</h3>
+            <p id="emptyText">从一张照片、一段录音或一句话开始吧。</p>
+            <button class="primary-button" type="button" id="emptyCreateButton">写下第一条</button>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>课间拾光</span>
+        <p>数据保存在你的设备中 · 记得定期导出备份</p>
+      </footer>
+    </div>
+
+    <button class="mobile-fab" id="mobileNewButton" type="button" aria-label="新建便签">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+    </button>
+
+    <dialog class="sheet editor-sheet" id="editorDialog" aria-labelledby="editorTitle">
+      <form class="editor-form" id="noteForm" novalidate>
+        <header class="sheet-header">
+          <button class="sheet-close" type="button" data-close-dialog="editorDialog" aria-label="关闭">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+          <div>
+            <p id="editorEyebrow">新便签</p>
+            <h2 id="editorTitle">记录课堂</h2>
+          </div>
+          <button class="save-button" type="submit">保存</button>
+        </header>
+
+        <div class="editor-body">
+          <fieldset class="type-picker">
+            <legend>记录类型</legend>
+            <label class="type-option type-class">
+              <input type="radio" name="noteType" value="class" checked />
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 1 5 16V4.5Z" /><path d="M8.5 8h7M8.5 12h7M8.5 16h4" /></svg>
+                课堂
+              </span>
+            </label>
+            <label class="type-option type-quote">
+              <input type="radio" name="noteType" value="quote" />
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h6v6H7v2c0 2-1 3-2 4M15 6h4v6h-2v2c0 2 1 3 2 4" /></svg>
+                金句
+              </span>
+            </label>
+            <label class="type-option type-file">
+              <input type="radio" name="noteType" value="file" />
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5" /></svg>
+                文件
+              </span>
+            </label>
+            <label class="type-option type-homework">
+              <input type="radio" name="noteType" value="homework" />
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6zM9 7h6M9 11h6M9 15h3" /></svg>
+                作业
+              </span>
+            </label>
+          </fieldset>
+
+          <label class="field">
+            <span>标题 <small>必填</small></span>
+            <input id="titleInput" name="title" type="text" maxlength="80" placeholder="例如：高数 · 极限的定义" required />
+          </label>
+
+          <div class="two-fields">
+            <label class="field">
+              <span>课程 / 科目</span>
+              <input id="courseInput" name="course" type="text" maxlength="30" placeholder="例如：高等数学" list="courseSuggestions" />
+              <datalist id="courseSuggestions"></datalist>
+            </label>
+            <label class="field" id="dueDateField" hidden>
+              <span>截止日期</span>
+              <input id="dueDateInput" name="dueDate" type="date" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span id="contentLabel">课堂内容</span>
+            <textarea
+              id="contentInput"
+              name="content"
+              rows="8"
+              maxlength="20000"
+              placeholder="板书重点、老师的话、需要复习的内容……"
+            ></textarea>
+          </label>
+
+          <section class="attachment-section" aria-labelledby="attachmentTitle">
+            <div class="attachment-heading">
+              <div>
+                <h3 id="attachmentTitle">录音与附件</h3>
+                <p>音频、照片、作业文件都可以放在这里</p>
+              </div>
+              <span id="recordingTimer" class="recording-timer" hidden><i></i><span>00:00</span></span>
+            </div>
+
+            <div class="capture-actions">
+              <button class="capture-button" type="button" id="recordButton">
+                <span class="capture-icon record-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3" /><path d="M6 11a6 6 0 0 0 12 0M12 17v3M9 20h6" /></svg>
+                </span>
+                <span><strong id="recordButtonLabel">开始录音</strong><small>直接记录老师的话</small></span>
+              </button>
+              <button class="capture-button" type="button" id="photoButton">
+                <span class="capture-icon photo-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2" /><circle cx="12" cy="13" r="4" /><path d="m8 6 1.5-2h5L16 6" /></svg>
+                </span>
+                <span><strong>拍照 / 图片</strong><small>板书、讲义或作业</small></span>
+              </button>
+              <button class="capture-button" type="button" id="fileButton">
+                <span class="capture-icon file-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5" /><path d="M12 11v6m0 0-2.5-2.5M12 17l2.5-2.5" /></svg>
+                </span>
+                <span><strong>添加文件</strong><small>PPT、PDF、文档等</small></span>
+              </button>
+            </div>
+
+            <input id="photoInput" type="file" accept="image/*" multiple hidden />
+            <input id="fileInput" type="file" multiple hidden />
+            <div class="attachment-list" id="attachmentList"></div>
+          </section>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="sheet detail-sheet" id="detailDialog" aria-labelledby="detailTitle">
+      <header class="sheet-header detail-header">
+        <button class="sheet-close" type="button" data-close-dialog="detailDialog" aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+        <div class="detail-heading">
+          <span class="note-type-badge" id="detailType"></span>
+          <p id="detailMeta"></p>
+        </div>
+        <div class="detail-actions">
+          <button class="icon-button danger" id="deleteNoteButton" type="button" aria-label="删除便签">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5" /></svg>
+          </button>
+          <button class="outline-button" id="editNoteButton" type="button">编辑</button>
+        </div>
+      </header>
+      <div class="detail-body" id="detailBody">
+        <h2 id="detailTitle"></h2>
+        <div class="detail-content" id="detailContent"></div>
+        <div class="detail-attachments" id="detailAttachments"></div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+      <span id="toastText">已保存</span>
+    </div>
+
+    <input id="importInput" type="file" accept="application/json,.json" hidden />
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
